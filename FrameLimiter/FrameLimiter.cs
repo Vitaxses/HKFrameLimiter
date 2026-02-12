@@ -27,6 +27,7 @@ namespace FrameLimiter
 
             Instance = this;
             Application.targetFrameRate = GlobalSettings.FramesPerSecond;
+            ModHooks.BeforeSceneLoadHook += SceneLoadHook;
 
             Log("Initialized");
         }
@@ -39,6 +40,7 @@ namespace FrameLimiter
         public void OnLoadGlobal(GlobalSettings globalSettings)
         {
             GlobalSettings = globalSettings;
+            Application.targetFrameRate = GlobalSettings.FramesPerSecond;
         }
 
         public GlobalSettings OnSaveGlobal()
@@ -70,6 +72,12 @@ namespace FrameLimiter
             });
 
             return MenuRef.GetMenuScreen(modListMenu);
+        }
+
+        public string SceneLoadHook(string sceneName)
+        {
+            Application.targetFrameRate = GlobalSettings.FramesPerSecond;
+            return sceneName;
         }
     }
 }
